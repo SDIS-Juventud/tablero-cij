@@ -235,34 +235,35 @@
     <!-- 4.2 Discapacidad -->
     <!-- ============================================================ -->
     <p class="page-subtitle">
-      <span>4.2 Adolescentes y jóvenes en condición de discapacidad — Bogotá</span><br>
-      Fuente: SaludData – Observatorio de Salud de Bogotá, personas certificadas según momento de su curso de vida en cinco grandes grupos de los cuales se toman para esta sección los grupos "Adolescencia" y "Juventud"<br>
+      <span>4.2 Jóvenes con discapacidad certificada (14 a 28 años) — Bogotá</span><br>
+      Fuente: SaluData – Observatorio de Salud de Bogotá, personas certificadas con discapacidad<br>
       <span id="lbl-disc-anio" style="font-size:0.8em; font-weight:400; color:#888;"></span>
     </p>
 
     <div class="stat-strip">
       <div class="stat-tile">
-        <span class="stat-pill">Total personas con discapacidad · Bogotá</span>
-        <div class="stat-numero" id="kpi-total-bogota-disc">–</div>
+        <span class="stat-pill">Jóvenes con discapacidad certificada · 14 a 28 años</span>
+        <div class="stat-numero" id="kpi-total-disc">–</div>
       </div>
       <div class="stat-tile">
-        <span class="stat-pill">Total adolescentes y jóvenes con discapacidad certificada</span>
-        <div class="stat-numero" id="kpi-total-disc">–</div>
+        <span class="stat-pill">Personas con discapacidad certificada · todas las edades</span>
+        <div class="stat-numero" id="kpi-total-bogota-disc">–</div>
       </div>
     </div>
 
     <div class="card" style="margin-bottom:1.5rem;">
-      <div class="card-title">Cantidad por tipo de discapacidad en adolescentes y jóvenes</div>
+      <div class="card-title">Jóvenes de 14 a 28 años por tipo de discapacidad</div>
       <div class="chart-container" style="height:220px;">
         <canvas id="chart-disc-tipo"></canvas>
       </div>
     </div>
 
     <div class="card" style="margin-bottom:1.5rem;">
-      <div class="card-title">Adolescentes y jóvenes con discapacidad por localidad</div>
+      <div class="card-title">Jóvenes de 14 a 28 años con discapacidad certificada por localidad</div>
       <div class="chart-container" style="height:400px;">
         <canvas id="chart-disc-localidad"></canvas>
       </div>
+      <p id="lbl-disc-nota" style="font-size:0.8em; color:#888; margin:0.8rem 0 0;"></p>
     </div>
 
     <!-- ============================================================ -->
@@ -270,7 +271,7 @@
     <!-- ============================================================ -->
     <p class="page-subtitle" style="margin-top:2.5rem;">
       <span>4.3 Tasa específica de fecundidad (10-29 años) — Bogotá D.C.</span><br>
-      Fuente: SaludData – Observatorio de Salud de Bogotá · Población: DANE, proyecciones CNPV 2018<br>
+      Fuente: SaluData – Observatorio de Salud de Bogotá · Población: DANE, proyecciones CNPV 2018<br>
       <span id="lbl-fec-corte" style="font-size:0.8em; font-weight:400; color:#888;"></span>
     </p>
 
@@ -324,7 +325,7 @@
     <!-- ============================================================ -->
     <p class="page-subtitle" style="margin-top:2.5rem;">
       <span>4.4 Mortalidad en jóvenes (15-29 años) — Bogotá</span><br>
-      Fuente: DANE – RUAF – ND / Observatorio de Salud de Bogotá – SaludData<br>
+      Fuente: DANE – RUAF – ND / Observatorio de Salud de Bogotá – SaluData<br>
       <span id="lbl-mort-corte" style="font-size:0.8em; font-weight:400; color:#888;"></span>
     </p>
 
@@ -363,23 +364,24 @@
 
     <div class="grid-2col">
       <div class="card">
-        <div class="card-title">Causas de muerte según lista 6/67 — 2025p</div>
+        <div class="card-title" id="ttl-mort-causas">Causas de muerte según lista 6/67</div>
         <div class="chart-container" style="height:350px;">
           <canvas id="chart-mort-causas"></canvas>
         </div>
       </div>
       <div class="card">
-        <div class="card-title">Tasa de mortalidad por cada 100.000 jóvenes por localidad — 2025p</div>
+        <div class="card-title" id="ttl-mort-localidad">Tasa de mortalidad por cada 100.000 jóvenes por localidad</div>
         <div class="chart-container" style="height:420px;">
           <canvas id="chart-mort-localidad"></canvas>
         </div>
+        <p id="lbl-mort-nota" style="font-size:0.8em; color:#888; margin:0.8rem 0 0;"></p>
       </div>
     </div>
 
     <div class="footer">
       <div class="footer-top">
         <div>
-          Fuente: SaludData – Observatorio de Salud de Bogotá · DANE, Proyecciones CNPV 2018<br>
+          Fuente: SaluData – Observatorio de Salud de Bogotá · Proyecciones de población DANE (CNPV 2018) en fecundidad y SDP-DANE (agosto de 2025) en mortalidad<br>
           4.2: Discapacidad certificada · 4.3: Fecundidad (10-29 años) · 4.4: Mortalidad (15-29 años)<br>
           Juventud según Ley 1622/2013 y Ley 1885/2018: 14 a 28 años.
         </div>
@@ -391,10 +393,10 @@
       <div class="footer-notas">
         <p><strong>Nota:</strong> las fuentes son —
           4.1 Afiliación al SGSSS: <a href="https://www.minsalud.gov.co/Proteccion-Social/Paginas/cifras-aseguramiento-salud.aspx" target="_blank" rel="noopener">MinSalud, cifras de aseguramiento en salud (PISIS/BDUA)</a> ·
-          4.2 Discapacidad: <a href="https://saludata.saludcapital.gov.co/osb/indicadores/personas-certificadas-con-discapacidad/" target="_blank" rel="noopener">SaludData, personas certificadas con discapacidad</a> ·
-          4.3 Fecundidad: <a href="https://saludata.saludcapital.gov.co/osb/indicadores/fecundidad-de-10-a-14-y-15-a-19/" target="_blank" rel="noopener">SaludData, fecundidad de 10 a 14 y 15 a 19</a> ·
-          4.4 Mortalidad: <a href="https://saludata.saludcapital.gov.co/osb/indicadores/mortalidad-general/" target="_blank" rel="noopener">SaludData, mortalidad general</a> —
-          con las proyecciones de población del DANE como denominador de las tasas.</p>
+          4.2 Discapacidad: <a href="https://saludata.saludcapital.gov.co/osb/indicadores/personas-certificadas-con-discapacidad/" target="_blank" rel="noopener">SaluData, personas certificadas con discapacidad</a> ·
+          4.3 Fecundidad: <a href="https://saludata.saludcapital.gov.co/osb/indicadores/fecundidad-de-10-a-14-y-15-a-19/" target="_blank" rel="noopener">SaluData, fecundidad de 10 a 14 y 15 a 19</a> ·
+          4.4 Mortalidad: <a href="https://saludata.saludcapital.gov.co/osb/indicadores/mortalidad-general/" target="_blank" rel="noopener">SaluData, mortalidad general</a> —
+          con las proyecciones de población como denominador de las tasas: en fecundidad las del DANE con base en el CNPV 2018, como las publica SaluData, y en mortalidad las de la SDP y el DANE de agosto de 2025.</p>
       </div>
     </div>
   </div>
@@ -494,43 +496,129 @@ function renderSgsss(d) {
 let DISC = null, chartDiscTipo = null, chartDiscLoc = null;
 
 const DISC_FALLBACK = {
-  "corte": "01/07/2020 – 31/05/2026",
-  "fecha_actualizacion": "11/06/2026",
-  "total_jovenes_discapacidad": 22598,
-  "total_bogota": 91455,
-  "nota": "Incluye grupos Adolescencia (5.876) y Juventud (16.722) según clasificación de SaludData. Una persona puede tener más de un tipo de discapacidad. Fuente: Secretaría Distrital de Salud – Observatorio de Salud de Bogotá, SaludData. Período de descarga: 01/07/2020 – 31/05/2026. Fecha de corte: 31/05/2026. Fecha de actualización de la fuente: 11/06/2026. Los datos son preliminares y la fuente realiza actualizaciones permanentes.",
+  "corte": "2020 – 2026",
+  "fecha_actualizacion": "25/11/2026",
+  "total_jovenes_discapacidad": 21668,
+  "total_bogota": 100317,
+  "nota": "Jóvenes de 14 a 28 años: personas que tenían esa edad cuando se certificaron, entre 2020 y 2026. Una persona puede tener más de un tipo de discapacidad. El total de jóvenes incluye 1.224 personas trasladadas o sin localidad conocida, que no aparecen en ninguna localidad. Fuente: Secretaría Distrital de Salud – Observatorio de Salud de Bogotá, SaluData. Fecha de actualización de la fuente: 25/11/2026. Los datos son preliminares y la fuente realiza actualizaciones permanentes.",
   "por_tipo": [
-    { "tipo": "multiple",    "nombre": "Discapacidad múltiple",    "cantidad": 11092 },
-    { "tipo": "intelectual", "nombre": "Discapacidad intelectual", "cantidad": 5212  },
-    { "tipo": "fisica",      "nombre": "Discapacidad física",      "cantidad": 2883  },
-    { "tipo": "psicosocial", "nombre": "Discapacidad psicosocial", "cantidad": 1504  },
-    { "tipo": "auditiva",    "nombre": "Discapacidad auditiva",    "cantidad": 1282  },
-    { "tipo": "visual",      "nombre": "Discapacidad visual",      "cantidad": 617   },
-    { "tipo": "sordoceguera","nombre": "Sordoceguera",             "cantidad": 1     }
+    {
+      "tipo": "intelectual",
+      "nombre": "Discapacidad intelectual",
+      "cantidad": 14358
+    },
+    {
+      "tipo": "multiple",
+      "nombre": "Discapacidad múltiple",
+      "cantidad": 10381
+    },
+    {
+      "tipo": "fisica",
+      "nombre": "Discapacidad física",
+      "cantidad": 8835
+    },
+    {
+      "tipo": "psicosocial",
+      "nombre": "Discapacidad psicosocial",
+      "cantidad": 7890
+    },
+    {
+      "tipo": "auditiva",
+      "nombre": "Discapacidad auditiva",
+      "cantidad": 2252
+    },
+    {
+      "tipo": "visual",
+      "nombre": "Discapacidad visual",
+      "cantidad": 1707
+    },
+    {
+      "tipo": "sordoceguera",
+      "nombre": "Sordoceguera",
+      "cantidad": 10
+    }
   ],
   "por_localidad": [
-    { "localidad": "Kennedy",               "cantidad": 1615 },
-    { "localidad": "Bosa",                  "cantidad": 1596 },
-    { "localidad": "Suba",                  "cantidad": 1347 },
-    { "localidad": "Ciudad Bolívar",        "cantidad": 1153 },
-    { "localidad": "Engativá",              "cantidad": 1016 },
-    { "localidad": "Usme",                  "cantidad": 760  },
-    { "localidad": "San Cristóbal",         "cantidad": 674  },
-    { "localidad": "Rafael Uribe Uribe",    "cantidad": 595  },
-    { "localidad": "Fontibón",              "cantidad": 517  },
-    { "localidad": "Traslados",             "cantidad": 512  },
-    { "localidad": "Usaquén",               "cantidad": 365  },
-    { "localidad": "Tunjuelito",            "cantidad": 298  },
-    { "localidad": "Puente Aranda",         "cantidad": 295  },
-    { "localidad": "Santa Fe",              "cantidad": 147  },
-    { "localidad": "Barrios Unidos",        "cantidad": 128  },
-    { "localidad": "Teusaquillo",           "cantidad": 124  },
-    { "localidad": "Antonio Nariño",        "cantidad": 114  },
-    { "localidad": "Los Mártires",          "cantidad": 89   },
-    { "localidad": "Chapinero",             "cantidad": 75   },
-    { "localidad": "Localidad Desconocida", "cantidad": 54   },
-    { "localidad": "La Candelaria",         "cantidad": 19   },
-    { "localidad": "Sumapaz",               "cantidad": 13   }
+    {
+      "localidad": "Suba",
+      "cantidad": 2828
+    },
+    {
+      "localidad": "Kennedy",
+      "cantidad": 2788
+    },
+    {
+      "localidad": "Bosa",
+      "cantidad": 2495
+    },
+    {
+      "localidad": "Ciudad Bolívar",
+      "cantidad": 2053
+    },
+    {
+      "localidad": "Engativá",
+      "cantidad": 1978
+    },
+    {
+      "localidad": "San Cristóbal",
+      "cantidad": 1471
+    },
+    {
+      "localidad": "Usme",
+      "cantidad": 1384
+    },
+    {
+      "localidad": "Rafael Uribe Uribe",
+      "cantidad": 1086
+    },
+    {
+      "localidad": "Fontibón",
+      "cantidad": 896
+    },
+    {
+      "localidad": "Usaquén",
+      "cantidad": 874
+    },
+    {
+      "localidad": "Puente Aranda",
+      "cantidad": 545
+    },
+    {
+      "localidad": "Tunjuelito",
+      "cantidad": 537
+    },
+    {
+      "localidad": "Barrios Unidos",
+      "cantidad": 297
+    },
+    {
+      "localidad": "Teusaquillo",
+      "cantidad": 278
+    },
+    {
+      "localidad": "Santa Fe",
+      "cantidad": 268
+    },
+    {
+      "localidad": "Antonio Nariño",
+      "cantidad": 217
+    },
+    {
+      "localidad": "Los Mártires",
+      "cantidad": 199
+    },
+    {
+      "localidad": "Chapinero",
+      "cantidad": 196
+    },
+    {
+      "localidad": "La Candelaria",
+      "cantidad": 36
+    },
+    {
+      "localidad": "Sumapaz",
+      "cantidad": 18
+    }
   ]
 };
 
@@ -893,8 +981,8 @@ const FEC_FALLBACK = {
   ],
   "ultimo_anio": "2025p",
   "corte": "11/06/2026",
-  "fuente": "SaludData – Observatorio de Salud de Bogotá. Actualización fuente: 11/06/2026. p: preliminar.",
-  "nota": "Tasa específica de fecundidad = nacidos vivos de madres del grupo de edad por cada 1.000 mujeres del mismo grupo. Numerador: DANE–RUAF–ND (SDS), series finales 2014–2023, 2024 preliminar. Denominador: proyecciones DANE-FONDANE-SDP, CNPV 2018."
+  "fuente": "SaluData – Observatorio de Salud de Bogotá. Actualización fuente: 11/06/2026. p: preliminar.",
+  "nota": "Tasa específica de fecundidad = nacidos vivos de madres del grupo de edad por cada 1.000 mujeres del mismo grupo. Numerador: DANE–RUAF–ND (SDS), finales hasta 2023; 2024 y 2025 preliminares. Denominador: proyecciones DANE-FONDANE-SDP, CNPV 2018."
 };
 
 const MORT_FALLBACK = {
@@ -904,7 +992,7 @@ const MORT_FALLBACK = {
       "total": 1668,
       "hombres": 1261,
       "mujeres": 407,
-      "tasa_100k": 84.2,
+      "tasa_100k": 85.2,
       "top_causas": [],
       "por_localidad": []
     },
@@ -913,7 +1001,7 @@ const MORT_FALLBACK = {
       "total": 1738,
       "hombres": 1280,
       "mujeres": 458,
-      "tasa_100k": 86.7,
+      "tasa_100k": 87.0,
       "top_causas": [],
       "por_localidad": []
     },
@@ -922,7 +1010,7 @@ const MORT_FALLBACK = {
       "total": 1630,
       "hombres": 1212,
       "mujeres": 418,
-      "tasa_100k": 81.0,
+      "tasa_100k": 79.7,
       "top_causas": [],
       "por_localidad": []
     },
@@ -931,7 +1019,7 @@ const MORT_FALLBACK = {
       "total": 1838,
       "hombres": 1389,
       "mujeres": 449,
-      "tasa_100k": 92.2,
+      "tasa_100k": 89.7,
       "top_causas": [],
       "por_localidad": []
     },
@@ -940,7 +1028,7 @@ const MORT_FALLBACK = {
       "total": 1697,
       "hombres": 1277,
       "mujeres": 420,
-      "tasa_100k": 86.5,
+      "tasa_100k": 83.7,
       "top_causas": [],
       "por_localidad": []
     },
@@ -949,7 +1037,7 @@ const MORT_FALLBACK = {
       "total": 1666,
       "hombres": 1258,
       "mujeres": 408,
-      "tasa_100k": 86.5,
+      "tasa_100k": 83.4,
       "top_causas": [],
       "por_localidad": []
     },
@@ -958,165 +1046,165 @@ const MORT_FALLBACK = {
       "total": 1678,
       "hombres": 1267,
       "mujeres": 411,
-      "tasa_100k": 89.1,
+      "tasa_100k": 85.4,
       "top_causas": [],
       "por_localidad": []
     },
     {
       "anio": "2025p",
-      "total": 1516,
-      "hombres": 1095,
-      "mujeres": 421,
-      "tasa_100k": 82.3,
+      "total": 1629,
+      "hombres": 1195,
+      "mujeres": 434,
+      "tasa_100k": 84.6,
       "top_causas": [
         {
           "causa": "Agresiones (homicidios)",
-          "casos": 452
+          "casos": 526
         },
         {
           "causa": "Accidentes de transporte terrestre",
-          "casos": 237
+          "casos": 260
         },
         {
           "causa": "Lesiones autoinfligidas intencionalmente (suicidios)",
-          "casos": 149
+          "casos": 153
         },
         {
           "causa": "Signos, síntomas y afecciones mal definidas",
-          "casos": 73
+          "casos": 78
         },
         {
           "causa": "Enfermedades del sistema nervioso, excepto meningitis",
-          "casos": 68
+          "casos": 69
         },
         {
           "causa": "Tumores malignos de otras localizaciones y de las no especificadas",
           "casos": 50
         },
         {
+          "causa": "Resto de las enfermedades",
+          "casos": 44
+        },
+        {
           "causa": "Leucemia",
           "casos": 43
         },
         {
-          "causa": "Resto de las enfermedades",
-          "casos": 43
+          "causa": "Eventos de intención no determinada",
+          "casos": 38
         },
         {
           "causa": "Infecciones respiratorias agudas",
-          "casos": 37
-        },
-        {
-          "causa": "Eventos de intención no determinada",
-          "casos": 37
+          "casos": 38
         }
       ],
       "por_localidad": [
         {
-          "localidad": "Santa Fe",
-          "casos": 37,
-          "tasa_100k": 144.1
-        },
-        {
           "localidad": "Los Mártires",
           "casos": 25,
-          "tasa_100k": 126.5
+          "tasa_100k": 142.7
         },
         {
-          "localidad": "Ciudad Bolívar",
-          "casos": 198,
-          "tasa_100k": 119.3
+          "localidad": "Santa Fe",
+          "casos": 37,
+          "tasa_100k": 134.4
         },
         {
           "localidad": "Teusaquillo",
           "casos": 36,
-          "tasa_100k": 118.2
-        },
-        {
-          "localidad": "Sumapaz",
-          "casos": 1,
-          "tasa_100k": 108.0
-        },
-        {
-          "localidad": "San Cristóbal",
-          "casos": 103,
-          "tasa_100k": 105.8
+          "tasa_100k": 119.8
         },
         {
           "localidad": "La Candelaria",
           "casos": 6,
-          "tasa_100k": 105.1
+          "tasa_100k": 116.1
+        },
+        {
+          "localidad": "Ciudad Bolívar",
+          "casos": 198,
+          "tasa_100k": 110.7
         },
         {
           "localidad": "Barrios Unidos",
           "casos": 33,
-          "tasa_100k": 103.4
-        },
-        {
-          "localidad": "Rafael Uribe Uribe",
-          "casos": 91,
-          "tasa_100k": 100.6
-        },
-        {
-          "localidad": "Antonio Nariño",
-          "casos": 17,
-          "tasa_100k": 90.8
-        },
-        {
-          "localidad": "Bosa",
-          "casos": 168,
-          "tasa_100k": 90.9
+          "tasa_100k": 108.0
         },
         {
           "localidad": "Chapinero",
           "casos": 30,
-          "tasa_100k": 88.8
+          "tasa_100k": 103.5
+        },
+        {
+          "localidad": "Sumapaz",
+          "casos": 1,
+          "tasa_100k": 96.7
+        },
+        {
+          "localidad": "San Cristóbal",
+          "casos": 103,
+          "tasa_100k": 95.7
+        },
+        {
+          "localidad": "Rafael Uribe Uribe",
+          "casos": 91,
+          "tasa_100k": 93.0
+        },
+        {
+          "localidad": "Antonio Nariño",
+          "casos": 17,
+          "tasa_100k": 89.4
+        },
+        {
+          "localidad": "Bosa",
+          "casos": 168,
+          "tasa_100k": 84.2
         },
         {
           "localidad": "Puente Aranda",
           "casos": 47,
-          "tasa_100k": 84.8
+          "tasa_100k": 79.9
         },
         {
           "localidad": "Usme",
           "casos": 86,
-          "tasa_100k": 82.4
+          "tasa_100k": 78.0
         },
         {
           "localidad": "Tunjuelito",
           "casos": 34,
-          "tasa_100k": 80.6
+          "tasa_100k": 73.8
         },
         {
           "localidad": "Kennedy",
           "casos": 184,
-          "tasa_100k": 74.7
+          "tasa_100k": 68.8
         },
         {
           "localidad": "Fontibón",
           "casos": 58,
-          "tasa_100k": 63.7
-        },
-        {
-          "localidad": "Engativá",
-          "casos": 115,
-          "tasa_100k": 62.6
-        },
-        {
-          "localidad": "Usaquén",
-          "casos": 71,
-          "tasa_100k": 60.6
+          "tasa_100k": 60.7
         },
         {
           "localidad": "Suba",
           "casos": 176,
-          "tasa_100k": 59.4
+          "tasa_100k": 60.3
+        },
+        {
+          "localidad": "Engativá",
+          "casos": 115,
+          "tasa_100k": 60.2
+        },
+        {
+          "localidad": "Usaquén",
+          "casos": 71,
+          "tasa_100k": 58.8
         }
       ]
     }
   ],
   "ultimo_anio": "2025p",
-  "corte": "11/06/2026",
-  "nota": "Defunciones de jóvenes 15-29 años residentes en Bogotá. Tasa por cada 100.000 jóvenes del rango 15-29. Causas agrupadas según lista 6/67. Fuente: DANE–RUAF–ND / Observatorio de Salud de Bogotá – SaludData. p: preliminar."
+  "corte": "30/06/2026",
+  "nota": "Defunciones de jóvenes 15-29 años residentes en Bogotá. Bogotá incluye las muertes sin localidad conocida. Tasa por cada 100.000 jóvenes del rango 15-29, con las proyecciones de población SDP-DANE de agosto de 2025. Causas agrupadas según lista 6/67. Fuente: DANE–RUAF–ND / Observatorio de Salud de Bogotá – SaluData. p: preliminar."
 };
 
 fetch('data/discapacidad.json')
@@ -1128,10 +1216,13 @@ function renderDisc() {
   if (DISC.corte) {
     let lbl = 'Período: ' + DISC.corte;
     if (DISC.fecha_actualizacion) lbl += ' · Actualización fuente: ' + DISC.fecha_actualizacion;
+    lbl += ' · Personas que tenían de 14 a 28 años cuando se certificaron';
     document.getElementById('lbl-disc-anio').textContent = lbl;
   }
   if (DISC.total_bogota) document.getElementById('kpi-total-bogota-disc').textContent = fmtNum(DISC.total_bogota);
   document.getElementById('kpi-total-disc').textContent = fmtNum(DISC.total_jovenes_discapacidad);
+  // la nota explica por qué los tipos y las localidades no suman el total
+  if (DISC.nota) document.getElementById('lbl-disc-nota').textContent = DISC.nota;
 
   const tipos = DISC.por_tipo;
   if (chartDiscTipo) chartDiscTipo.destroy();
@@ -1405,13 +1496,13 @@ function actualizarMort() {
   document.getElementById('kpi-mort-tasa').textContent    = d.tasa_100k != null ? fmtDec(d.tasa_100k, 1) : '–';
 
   // Donut sexo
-  const pctH = d.total > 0 ? (d.hombres / d.total * 100).toFixed(1) : 0;
-  const pctM = d.total > 0 ? (d.mujeres / d.total * 100).toFixed(1) : 0;
+  const pctH = d.total > 0 ? fmtDec(d.hombres / d.total * 100, 1) : 0;
+  const pctM = d.total > 0 ? fmtDec(d.mujeres / d.total * 100, 1) : 0;
   if (chartMortSexo) chartMortSexo.destroy();
   chartMortSexo = new Chart(document.getElementById('chart-mort-sexo'), {
     type: 'doughnut',
     data: {
-      labels: ['Hombre ' + fmtNum(d.hombres) + ' (' + pctH + '%)', 'Mujer ' + fmtNum(d.mujeres) + ' (' + pctM + '%)'],
+      labels: ['Hombre ' + fmtNum(d.hombres) + ' (' + pctH + ' %)', 'Mujer ' + fmtNum(d.mujeres) + ' (' + pctM + ' %)'],
       datasets: [{ data: [d.hombres, d.mujeres], backgroundColor: ['#1e9da3', '#f58b53'], borderWidth: 2 }]
     },
     options: {
@@ -1424,6 +1515,7 @@ function actualizarMort() {
 function renderMortCausas(d) {
   const causas = (d.top_causas || []);
   if (!causas.length) return;
+  document.getElementById('ttl-mort-causas').textContent = 'Causas de muerte según lista 6/67 — ' + d.anio;
   if (chartMortCausas) chartMortCausas.destroy();
   chartMortCausas = new Chart(document.getElementById('chart-mort-causas'), {
     type: 'bar',
@@ -1448,6 +1540,11 @@ function renderMortCausas(d) {
 function renderMortLocalidad(d) {
   const locs = (d.por_localidad || []).filter(l => l.tasa_100k != null);
   if (!locs.length) return;
+  document.getElementById('ttl-mort-localidad').textContent = 'Tasa de mortalidad por cada 100.000 jóvenes por localidad — ' + d.anio;
+  // Bogotá incluye las muertes sin localidad conocida, que no están en ninguna barra
+  const sinLocalidad = d.total - locs.reduce((s, l) => s + l.casos, 0);
+  document.getElementById('lbl-mort-nota').textContent = sinLocalidad > 0 ? 'El total de Bogotá (' + fmtNum(d.total) +
+    ') incluye ' + fmtNum(sinLocalidad) + ' muertes de jóvenes sin localidad de residencia conocida, que no aparecen en ninguna localidad.' : '';
   if (chartMortLoc) chartMortLoc.destroy();
   chartMortLoc = new Chart(document.getElementById('chart-mort-localidad'), {
     type: 'bar',

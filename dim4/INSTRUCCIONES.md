@@ -5,23 +5,23 @@
 | Sección | Indicador | Fuente | Carpeta fuentes | Frecuencia |
 |---------|-----------|--------|-----------------|------------|
 | 4.1 SGSSS | Afiliación por régimen | Pendiente — datos no disponibles aún | – | – |
-| 4.2 Discapacidad | Jóvenes con discapacidad certificada por tipo | OSB – SaludData | `fuentes/discapacidad/` | Por definir |
-| 4.3 Natalidad | Tasa de natalidad por cada mil en jóvenes | OSB – SaludData + DANE proyecciones | `fuentes/natalidad/` | Anual |
-| 4.4 Mortalidad | Defunciones de jóvenes 15-29 por causa y localidad | DANE-RUAF-ND / OSB SaludData | `fuentes/mortalidad/` | Anual |
+| 4.2 Discapacidad | Jóvenes con discapacidad certificada por tipo | OSB – SaluData | `fuentes/discapacidad/` | Por definir |
+| 4.3 Natalidad | Tasa de natalidad por cada mil en jóvenes | OSB – SaluData + DANE proyecciones | `fuentes/natalidad/` | Anual |
+| 4.4 Mortalidad | Defunciones de jóvenes 15-29 por causa y localidad | DANE-RUAF-ND / OSB SaluData | `fuentes/mortalidad/` | Anual |
 
 ---
 
 ## 4.2 Discapacidad
 
-**Fuente:** Observatorio de Salud de Bogotá – SaludData (Discapacidad certificada)
+**Fuente:** Observatorio de Salud de Bogotá – SaluData (Discapacidad certificada)
 
-**Nota:** Los datos no tienen columna de año. Es un corte único (acumulado). Se filtra por Grupo de Edad = Juventud + Adolescencia como proxy de 14-28 años.
+**Nota:** Es el acumulado de personas certificadas desde 2020. El archivo trae una fila por persona, con el año de certificación y la edad que tenía al certificarse; se cuentan las de 14 a 28 años. El programa solo cuenta, nunca imprime filas. Las personas trasladadas o sin localidad conocida cuentan en el total de jóvenes pero no en ninguna localidad.
 
 ### Cómo actualizar
 
-1. Descargar el CSV actualizado de SaludData
-2. Guardarlo en `dim4/fuentes/discapacidad/` (no borrar el anterior)
-3. Ejecutar:
+1. Descargar el CSV de datosabiertos.bogota.gov.co (conjunto «Población con discapacidad certificada en Bogotá D.C.»)
+2. Guardarlo en `dim4/fuentes/discapacidad/` como `osb_demografia-discapacidad_AAAA-MM-DD.csv`, con la fecha de actualización del archivo (no borrar el anterior). No se sube a GitHub, porque trae una fila por persona
+3. Cambiar `ACTUALIZACION` en `actualizar_discapacidad.py` y ejecutar:
    ```bash
    python dim4/actualizar_discapacidad.py
    ```
@@ -42,14 +42,14 @@
 
 ## 4.3 Natalidad
 
-**Fuente nacimientos:** Observatorio de Salud de Bogotá – SaludData (Natalidad)
+**Fuente nacimientos:** Observatorio de Salud de Bogotá – SaluData (Natalidad)
 **Fuente población:** DANE – Proyecciones CNPV 2018 por localidad y grupo quinquenal
 
 **Nota:** La tasa se calcula como: nacidos vivos de madres 15-29 / mujeres 15-29 × 1.000. Los grupos quinquenales son 15-19, 20-24 y 25-29.
 
 ### Cómo actualizar
 
-1. Descargar el CSV de natalidad actualizado de SaludData
+1. Descargar el CSV de natalidad actualizado de SaluData
 2. Guardarlo en `dim4/fuentes/natalidad/` (no borrar el anterior)
 3. El Excel de proyecciones DANE ya debe estar en la misma carpeta
 4. Ejecutar:
@@ -81,16 +81,17 @@ pip install openpyxl
 
 ## 4.4 Mortalidad
 
-**Fuente:** DANE – RUAF-ND / Observatorio de Salud de Bogotá – SaludData
+**Fuente:** DANE – RUAF-ND / Observatorio de Salud de Bogotá – SaluData
 
-**Nota:** Defunciones de jóvenes residentes en Bogotá, edades 15-29 años (grupos quinquenales 15-19, 20-24, 25-29). Causas clasificadas según Lista 6/67.
+**Nota:** Defunciones de jóvenes residentes en Bogotá, edades 15-29 años (grupos quinquenales 15-19, 20-24, 25-29). Bogotá incluye las muertes sin localidad conocida. Tasa por 100.000 con las proyecciones SDP-DANE de agosto de 2025 (`dim1/fuentes/SDP-Dane/`). Causas clasificadas según Lista 6/67.
 
 ### Cómo actualizar
 
-1. Descargar el CSV de mortalidad actualizado de SaludData
-2. Guardarlo en `dim4/fuentes/mortalidad/` (no borrar el anterior)
-3. Ejecutar:
+1. Descargar `osb_demografia-causasmortalidadin.csv` de datosabiertos.bogota.gov.co (conjunto de causas de mortalidad)
+2. Guardarlo en `dim4/fuentes/mortalidad/` (no borrar el anterior). No se sube a GitHub, porque pesa unos 35 MB
+3. Ejecutar, en este orden (el primero llena las hojas Mort_* del Excel compartido y el segundo genera el JSON):
    ```bash
+   python dim4/calcular_mortalidad.py
    python dim4/actualizar_mortalidad.py
    ```
 4. Subir a GitHub:
@@ -103,9 +104,9 @@ pip install openpyxl
 ### Notas sobre los datos
 
 - El CSV usa separador `;` y codificación UTF-8 con BOM
-- Columnas clave: `ANO`, `EDAD_QUINQUENAL`, `SEXO`, `CAUSAS_667`, `LOCALIDAD`, `TOTAL_CASOS`
-- Se filtran datos desde 2018 (corte de la política)
-- El script genera top 10 causas de muerte y desglose por localidad para cada año
+- Columnas clave: `ANO`, `GRUPO DE EDAD`, `SEXO`, `DESCRIPCION LISTA 6/67`, `LOCALIDAD`, `TOTAL MUERTES`
+- Se filtran datos desde 2018 (corte de la política); el último año va con «p» mientras la ficha de SaluData no lo dé como final
+- El script genera la serie de Bogotá, las 10 causas más frecuentes y el desglose por localidad del último año
 
 ---
 

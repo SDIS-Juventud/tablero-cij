@@ -5,3 +5,7 @@ __pycache__/
 Thumbs.db
 ~$*
 historico/
+
+# archivos de SaluData con una fila por persona o muy pesados: se bajan de datos abiertos
+dim4/fuentes/discapacidad/osb_demografia-discapacidad_*.csv
+dim4/fuentes/mortalidad/osb_demografia-causasmortalidadin.csv

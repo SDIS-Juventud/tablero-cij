@@ -2,10 +2,9 @@
 # Lee datos-dim4.xlsx (hojas Mort_Bogota, Mort_Causas, Mort_Localidad) y genera mortalidad.json.
 #
 # Flujo de actualización anual:
-#   1. Abrir tablero-cij-compartido/dim4/datos-dim4.xlsx
-#   2. Agregar fila nueva en Mort_Bogota (total, hombres, mujeres, tasa)
-#   3. Reemplazar datos en Mort_Causas y Mort_Localidad; actualizar B1 (año) en ambas hojas
-#   4. Correr: python dim4/actualizar_mortalidad.py
+#   1. Bajar el archivo de SaluData y correr python dim4/calcular_mortalidad.py, que llena las tres hojas
+#   2. Actualizar CORTE con la fecha del archivo en datos abiertos
+#   3. Correr: python dim4/actualizar_mortalidad.py
 #
 # Requiere: pip install openpyxl
 
@@ -18,11 +17,11 @@ EXCEL_PATH  = os.path.join(os.path.dirname(SCRIPT_DIR),
                             'tablero-cij-compartido', 'dim4', 'datos-dim4.xlsx')
 OUTPUT_PATH = os.path.join(SCRIPT_DIR, 'data', 'mortalidad.json')
 
-CORTE = '11/06/2026'  # actualizar cada año con la fecha de descarga desde SaludData
-NOTA = ('Defunciones de jóvenes 15-29 años residentes en Bogotá. '
-        'Tasa por cada 100.000 jóvenes del rango 15-29. '
+CORTE = '30/06/2026'  # fecha del archivo de SaluData en datos abiertos
+NOTA = ('Defunciones de jóvenes 15-29 años residentes en Bogotá. Bogotá incluye las muertes sin localidad conocida. '
+        'Tasa por cada 100.000 jóvenes del rango 15-29, con las proyecciones de población SDP-DANE de agosto de 2025. '
         'Causas agrupadas según lista 6/67. '
-        'Fuente: DANE–RUAF–ND / Observatorio de Salud de Bogotá – SaludData. '
+        'Fuente: DANE–RUAF–ND / Observatorio de Salud de Bogotá – SaluData. '
         'p: preliminar.')
 
 

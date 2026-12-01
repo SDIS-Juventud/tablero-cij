@@ -1,0 +1,24 @@
+DATOS GENERALES DEL INDICADOR ;
+Definición del evento;"La certificación de discapacidad es el procedimiento de valoración clínica multidisciplinaria simultánea, fundamentado en la Clasificación Internacional del Funcionamiento, de la Discapacidad y de la Salud –CIF-, que permite identificar las deficiencias corporales, incluyendo psicológicas, las limitaciones en la actividad y las restricciones en la participación que presenta una persona, cuyos resultados expresan el correspondiente certificado y son parte integral del aplicativo del Registro de Localización y Caracterización de Personas con Discapacidad. 
+"
+Utilidad;Monitorear el comportamiento de la población con discapacidad certificada a través del aplicativo del Registro de Localización y Caracterización de Personas con Discapacidad en Bogotá D.C de acuerdo con la Resolución 1239 de 2022. 
+Nivel desagregación;Localidad
+Unidad de medida;Número absoluto
+Periodicidad de actualización;Semestral
+Anio;Anio en el cual la persona se certifica con condici—n de discapacidad
+Sexo;Sexo de la persona que se certifica con discapacidad
+Grupo de edad;Corresponde al total de personas certificadas por algún tipo de discapacidad según su grupo de edad
+Localidad;Corresponde al total de personas certificadas por alguna categoria de discapacidad según su localidad de residencia.
+Cat_Fisica;Corresponde al total de personas certificadas por discapacidad física 
+Cat_Visual;Corresponde al total de personas certificadas por discapacidad visual
+Cat_Auditiva;Corresponde al total de personas certificadas por discapacidad auditiva
+Cat_Intelectual;Corresponde al total de personas certificadas por discapacidad intelectual
+Cat_Psicosocial;Corresponde al total de personas certificadas por discapacidad psicosocial
+Cat_Sordoceguera;Corresponde al total de personas certificadas por sordoceguera
+Cat_Multiple;Corresponde al total de personas certificadas por una o más categorías de discapcidad 
+Barreras física;Números de personas certificadas por discapacidad que experimentan algún tipo de barrera fisica en espacio público, vivienda, transporte público, edificaciones públicas o privadas
+Barreras de información;Números de personas certificadas por discapacidad que experimentan algún tipo de barrera de información en espacio público, medios de comunicación masivo, tecnologías de información, entidades de salud, entidades educativas, transpoorte público.
+Actitudes negativas en Interacción;Números de personas certificadas por discapacidad que experimentan algún tipo de actitutes negativas en interacción con conocidos, amigos, miembros de familia, personas a cargo, profesionales de la salud, cuidadores y personal de ayuda, personal encargado, subordinados. etc.
+Asiste a Rehabilitacion;Total de personas certificadas por discapacidad  de acuerdo a si asisten o no a algún tipo de rehabilitación
+Requiere ayuda de otra persona;Número de personas certificadas por discapacidad  que requieren o no de ayuda por parte de otra persona
+Nivel de desempeño global;Tipo de discapacidad que presenta la persona de acuerdo a su desempeño global leve, severa, moderada, completa o no puede hacer

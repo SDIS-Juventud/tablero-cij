@@ -1,145 +1,111 @@
 # actualizar_discapacidad.py — Dimensión 4: Salud integral y autocuidado
-# Script para procesar el CSV del Observatorio de Salud de Bogotá (OSB)
-# y generar el JSON de discapacidad certificada en jóvenes.
+# Cuenta los jóvenes con discapacidad certificada a partir del archivo «Población con discapacidad certificada en
+# Bogotá D.C.» de SaluData (datos abiertos) y genera data/discapacidad.json.
+# El archivo trae una fila por persona: el programa solo cuenta, nunca imprime filas.
 #
 # Uso:
-#   1. Descargar el CSV de SaludData / OSB
-#   2. Guardar en dim4/fuentes/discapacidad/
-#   3. Correr: python dim4/actualizar_discapacidad.py
+#   1. Bajar el CSV de datosabiertos.bogota.gov.co (conjunto personas-certificadas-con-discapacidad-en-bogota-d-c)
+#   2. Guardarlo en dim4/fuentes/discapacidad/ con la fecha de actualización en el nombre
+#      (osb_demografia-discapacidad_AAAA-MM-DD.csv); el programa usa el más reciente
+#   3. Actualizar ACTUALIZACION y correr: python dim4/actualizar_discapacidad.py
 
 import os
 import csv
 import json
 
-# ============================================================
-# Configuración
-# ============================================================
-
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 FUENTES_DIR = os.path.join(SCRIPT_DIR, 'fuentes', 'discapacidad')
 DATA_DIR = os.path.join(SCRIPT_DIR, 'data')
 
-# Año de certificación a incluir en el JSON (actualizar manualmente al cambiar el CSV)
-ANIO = 2025
+ACTUALIZACION = '25/11/2026'  # fecha del archivo en datos abiertos
 
-# Grupos de edad que corresponden a jóvenes (14-28 aprox.)
-GRUPOS_JUVENTUD = {'Juventud', 'Adolescencia'}
+# Jóvenes según la Ley 1622 de 2013: la edad es la que tenía la persona al certificarse
+EDAD_MIN, EDAD_MAX = 14, 28
 
-# Categorías de discapacidad en el CSV y nombres para el JSON
+# Estas filas cuentan en Bogotá pero no en ninguna localidad
+SIN_LOCALIDAD = {'Traslados', 'Localidad Desconocida'}
+
 CATEGORIAS = [
-    ('Cat_Multiple', 'Discapacidad múltiple'),
-    ('Cat_Intelectual', 'Discapacidad intelectual'),
-    ('Cat_Fisica', 'Discapacidad física'),
-    ('Cat_Psicosocial', 'Discapacidad psicosocial'),
-    ('Cat_Auditiva', 'Discapacidad auditiva'),
-    ('Cat_Visual', 'Discapacidad visual'),
-    ('Cat_Sordoceguera', 'Sordoceguera'),
+    ('DISCAPACIDAD_MULTIPLE', 'Discapacidad múltiple'),
+    ('DISCAPACIDAD_INTELECTUAL', 'Discapacidad intelectual'),
+    ('DISCAPACIDAD_FISICA', 'Discapacidad física'),
+    ('DISCAPACIDAD_PSICOSOCIAL', 'Discapacidad psicosocial'),
+    ('DISCAPACIDAD_AUDITIVA', 'Discapacidad auditiva'),
+    ('DISCAPACIDAD_VISUAL', 'Discapacidad visual'),
+    ('DISCAPACIDAD_SORDOCEGUERA', 'Sordoceguera'),
 ]
 
 
-# ============================================================
-# Funciones
-# ============================================================
-
 def encontrar_csv(carpeta):
-    """Busca el CSV de datos en la carpeta, excluyendo archivos de metadatos."""
-    if not os.path.exists(carpeta):
-        print(f'ERROR: No existe la carpeta {carpeta}')
-        return None
-    # NOTA: el archivo osb_metadato-demografia-discapacidad.csv contiene solo
-    # metadatos (variables y descripciones), no registros individuales.
-    # El CSV de datos (osb_demografia-discapacidad.csv) fue descargado con corte
-    # anterior a 2025 y da 17.806 personas — está desactualizado respecto a
-    # SaludData (22.598 con corte 31/05/2026). Descargar CSV actualizado desde
-    # la ficha técnica del indicador en saludata.saludcapital.gov.co antes de
-    # correr este script.
-    archivos = [f for f in os.listdir(carpeta)
-                if f.endswith('.csv')
-                and not f.startswith('~$')
-                and 'metadato' not in f.lower()]
+    """El CSV de datos más reciente por nombre, sin los metadatos"""
+    archivos = sorted(f for f in os.listdir(carpeta)
+                      if f.startswith('osb_demografia-discapacidad_') and f.endswith('.csv'))
     if not archivos:
-        print(f'ERROR: No se encontró CSV de datos en {carpeta}')
+        print(f'ERROR: No se encontró osb_demografia-discapacidad_AAAA-MM-DD.csv en {carpeta}')
         return None
-    archivos.sort()
     return os.path.join(carpeta, archivos[-1])
 
 
 def procesar(ruta_csv):
-    """Lee el CSV y cuenta jóvenes por tipo de discapacidad y localidad."""
     conteo_tipo = {col: 0 for col, _ in CATEGORIAS}
     conteo_localidad = {}
-    total = 0
+    total = total_bogota = 0
+    anios = set()
 
-    with open(ruta_csv, 'r', encoding='latin-1') as f:
-        reader = csv.DictReader(f, delimiter=';')
-        for row in reader:
-            grupo = row.get('Grupo de Edad', '').strip()
-            if grupo not in GRUPOS_JUVENTUD:
+    with open(ruta_csv, 'r', encoding='utf-8-sig') as f:
+        for row in csv.DictReader(f, delimiter=';'):
+            total_bogota += 1
+            anios.add(row['AÑO'])
+            if not EDAD_MIN <= int(row['EDAD']) <= EDAD_MAX:
                 continue
-
             total += 1
-            localidad = row.get('Localidad', '').strip()
-            if localidad and localidad not in ('Sin Dato', 'Fuera de Bogota'):
+            localidad = row['NOMBRE_LOCALIDAD'].strip()
+            if localidad not in SIN_LOCALIDAD:
                 conteo_localidad[localidad] = conteo_localidad.get(localidad, 0) + 1
-
             for col, _ in CATEGORIAS:
-                if row.get(col, '').strip().upper() == 'SI':
+                if row[col].strip().lower() == 'si':
                     conteo_tipo[col] += 1
 
-    # Ordenar tipos de mayor a menor
-    por_tipo = []
-    for col, nombre in CATEGORIAS:
-        por_tipo.append({
-            'tipo': col.replace('Cat_', '').lower(),
-            'nombre': nombre,
-            'cantidad': conteo_tipo[col],
-        })
-    por_tipo.sort(key=lambda x: x['cantidad'], reverse=True)
-
-    # Ordenar localidades de mayor a menor
-    por_localidad = [{'localidad': k, 'cantidad': v}
-                     for k, v in conteo_localidad.items()]
-    por_localidad.sort(key=lambda x: x['cantidad'], reverse=True)
+    por_tipo = sorted(({'tipo': col.replace('DISCAPACIDAD_', '').lower(), 'nombre': nombre, 'cantidad': conteo_tipo[col]}
+                       for col, nombre in CATEGORIAS), key=lambda x: x['cantidad'], reverse=True)
+    por_localidad = sorted(({'localidad': k, 'cantidad': v} for k, v in conteo_localidad.items()),
+                           key=lambda x: x['cantidad'], reverse=True)
+    sin_localidad = f'{total - sum(conteo_localidad.values()):,}'.replace(',', '.')  # con punto de miles
 
     return {
-        'anio': ANIO,
+        'corte': f'{min(anios)} – {max(anios)}',
+        'fecha_actualizacion': ACTUALIZACION,
         'total_jovenes_discapacidad': total,
-        'nota': f'Incluye los grupos Adolescencia y Juventud según clasificación de SaludData. Una persona puede tener más de un tipo de discapacidad. Fuente: SaludData – Observatorio de Salud de Bogotá. Año de certificación: {ANIO}.',
+        'total_bogota': total_bogota,
+        'nota': (f'Jóvenes de {EDAD_MIN} a {EDAD_MAX} años: personas que tenían esa edad cuando se certificaron, '
+                 f'entre {min(anios)} y {max(anios)}. Una persona puede tener más de un tipo de discapacidad. '
+                 f'El total de jóvenes incluye {sin_localidad} personas trasladadas o sin localidad conocida, que no '
+                 'aparecen en ninguna localidad. Fuente: Secretaría Distrital de Salud – Observatorio de Salud de '
+                 f'Bogotá, SaluData. Fecha de actualización de la fuente: {ACTUALIZACION}. Los datos son preliminares '
+                 'y la fuente realiza actualizaciones permanentes.'),
         'por_tipo': por_tipo,
         'por_localidad': por_localidad,
     }
-
-
-def guardar_json(datos):
-    os.makedirs(DATA_DIR, exist_ok=True)
-    ruta = os.path.join(DATA_DIR, 'discapacidad.json')
-    with open(ruta, 'w', encoding='utf-8') as f:
-        json.dump(datos, f, ensure_ascii=False, indent=2)
-    print(f'  discapacidad.json generado')
-    return ruta
 
 
 def main():
     print('=' * 60)
     print('Actualización — Dimensión 4: Discapacidad')
     print('=' * 60)
-
     archivo = encontrar_csv(FUENTES_DIR)
     if not archivo:
         return
     print(f'  Archivo: {os.path.basename(archivo)}')
-
-    print('\nProcesando...')
     datos = procesar(archivo)
-    print(f'  Total jóvenes con discapacidad: {datos["total_jovenes_discapacidad"]:,}'.replace(',', '.'))
-
-    print('\nPor tipo de discapacidad:')
-    for t in datos['por_tipo']:
-        print(f'  {t["nombre"]}: {t["cantidad"]:,}'.replace(',', '.'))
-
-    print('\nGenerando JSON...')
-    ruta = guardar_json(datos)
-    print(f'\nArchivo: {ruta}')
+    # cada localidad y los sin localidad tienen que sumar el total de jóvenes
+    assert sum(l['cantidad'] for l in datos['por_localidad']) <= datos['total_jovenes_discapacidad']
+    print(f'  Jóvenes de {EDAD_MIN} a {EDAD_MAX} años: {datos["total_jovenes_discapacidad"]:,} de '
+          f'{datos["total_bogota"]:,} personas certificadas'.replace(',', '.'))
+    os.makedirs(DATA_DIR, exist_ok=True)
+    ruta = os.path.join(DATA_DIR, 'discapacidad.json')
+    with open(ruta, 'w', encoding='utf-8') as f:
+        json.dump(datos, f, ensure_ascii=False, indent=2)
+    print(f'  {ruta}')
 
 
 if __name__ == '__main__':

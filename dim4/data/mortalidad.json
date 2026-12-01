@@ -5,7 +5,7 @@
       "total": 1668,
       "hombres": 1261,
       "mujeres": 407,
-      "tasa_100k": 84.2,
+      "tasa_100k": 85.2,
       "top_causas": [],
       "por_localidad": []
     },
@@ -14,7 +14,7 @@
       "total": 1738,
       "hombres": 1280,
       "mujeres": 458,
-      "tasa_100k": 86.7,
+      "tasa_100k": 87.0,
       "top_causas": [],
       "por_localidad": []
     },
@@ -23,7 +23,7 @@
       "total": 1630,
       "hombres": 1212,
       "mujeres": 418,
-      "tasa_100k": 81.0,
+      "tasa_100k": 79.7,
       "top_causas": [],
       "por_localidad": []
     },
@@ -32,7 +32,7 @@
       "total": 1838,
       "hombres": 1389,
       "mujeres": 449,
-      "tasa_100k": 92.2,
+      "tasa_100k": 89.7,
       "top_causas": [],
       "por_localidad": []
     },
@@ -41,7 +41,7 @@
       "total": 1697,
       "hombres": 1277,
       "mujeres": 420,
-      "tasa_100k": 86.5,
+      "tasa_100k": 83.7,
       "top_causas": [],
       "por_localidad": []
     },
@@ -50,7 +50,7 @@
       "total": 1666,
       "hombres": 1258,
       "mujeres": 408,
-      "tasa_100k": 86.5,
+      "tasa_100k": 83.4,
       "top_causas": [],
       "por_localidad": []
     },
@@ -59,163 +59,163 @@
       "total": 1678,
       "hombres": 1267,
       "mujeres": 411,
-      "tasa_100k": 89.1,
+      "tasa_100k": 85.4,
       "top_causas": [],
       "por_localidad": []
     },
     {
       "anio": "2025p",
-      "total": 1516,
-      "hombres": 1095,
-      "mujeres": 421,
-      "tasa_100k": 82.3,
+      "total": 1629,
+      "hombres": 1195,
+      "mujeres": 434,
+      "tasa_100k": 84.6,
       "top_causas": [
         {
           "causa": "Agresiones (homicidios)",
-          "casos": 452
+          "casos": 526
         },
         {
           "causa": "Accidentes de transporte terrestre",
-          "casos": 237
+          "casos": 260
         },
         {
           "causa": "Lesiones autoinfligidas intencionalmente (suicidios)",
-          "casos": 149
+          "casos": 153
         },
         {
           "causa": "Signos, síntomas y afecciones mal definidas",
-          "casos": 73
+          "casos": 78
         },
         {
           "causa": "Enfermedades del sistema nervioso, excepto meningitis",
-          "casos": 68
+          "casos": 69
         },
         {
           "causa": "Tumores malignos de otras localizaciones y de las no especificadas",
           "casos": 50
         },
         {
+          "causa": "Resto de las enfermedades",
+          "casos": 44
+        },
+        {
           "causa": "Leucemia",
           "casos": 43
         },
         {
-          "causa": "Resto de las enfermedades",
-          "casos": 43
+          "causa": "Eventos de intención no determinada",
+          "casos": 38
         },
         {
           "causa": "Infecciones respiratorias agudas",
-          "casos": 37
-        },
-        {
-          "causa": "Eventos de intención no determinada",
-          "casos": 37
+          "casos": 38
         }
       ],
       "por_localidad": [
         {
-          "localidad": "Santa Fe",
-          "casos": 37,
-          "tasa_100k": 144.1
-        },
-        {
           "localidad": "Los Mártires",
           "casos": 25,
-          "tasa_100k": 126.5
+          "tasa_100k": 142.7
         },
         {
-          "localidad": "Ciudad Bolívar",
-          "casos": 198,
-          "tasa_100k": 119.3
+          "localidad": "Santa Fe",
+          "casos": 37,
+          "tasa_100k": 134.4
         },
         {
           "localidad": "Teusaquillo",
           "casos": 36,
-          "tasa_100k": 118.2
-        },
-        {
-          "localidad": "Sumapaz",
-          "casos": 1,
-          "tasa_100k": 108.0
-        },
-        {
-          "localidad": "San Cristóbal",
-          "casos": 103,
-          "tasa_100k": 105.8
+          "tasa_100k": 119.8
         },
         {
           "localidad": "La Candelaria",
           "casos": 6,
-          "tasa_100k": 105.1
+          "tasa_100k": 116.1
+        },
+        {
+          "localidad": "Ciudad Bolívar",
+          "casos": 198,
+          "tasa_100k": 110.7
         },
         {
           "localidad": "Barrios Unidos",
           "casos": 33,
-          "tasa_100k": 103.4
-        },
-        {
-          "localidad": "Rafael Uribe Uribe",
-          "casos": 91,
-          "tasa_100k": 100.6
-        },
-        {
-          "localidad": "Antonio Nariño",
-          "casos": 17,
-          "tasa_100k": 90.8
-        },
-        {
-          "localidad": "Bosa",
-          "casos": 168,
-          "tasa_100k": 90.9
+          "tasa_100k": 108.0
         },
         {
           "localidad": "Chapinero",
           "casos": 30,
-          "tasa_100k": 88.8
+          "tasa_100k": 103.5
+        },
+        {
+          "localidad": "Sumapaz",
+          "casos": 1,
+          "tasa_100k": 96.7
+        },
+        {
+          "localidad": "San Cristóbal",
+          "casos": 103,
+          "tasa_100k": 95.7
+        },
+        {
+          "localidad": "Rafael Uribe Uribe",
+          "casos": 91,
+          "tasa_100k": 93.0
+        },
+        {
+          "localidad": "Antonio Nariño",
+          "casos": 17,
+          "tasa_100k": 89.4
+        },
+        {
+          "localidad": "Bosa",
+          "casos": 168,
+          "tasa_100k": 84.2
         },
         {
           "localidad": "Puente Aranda",
           "casos": 47,
-          "tasa_100k": 84.8
+          "tasa_100k": 79.9
         },
         {
           "localidad": "Usme",
           "casos": 86,
-          "tasa_100k": 82.4
+          "tasa_100k": 78.0
         },
         {
           "localidad": "Tunjuelito",
           "casos": 34,
-          "tasa_100k": 80.6
+          "tasa_100k": 73.8
         },
         {
           "localidad": "Kennedy",
           "casos": 184,
-          "tasa_100k": 74.7
+          "tasa_100k": 68.8
         },
         {
           "localidad": "Fontibón",
           "casos": 58,
-          "tasa_100k": 63.7
-        },
-        {
-          "localidad": "Engativá",
-          "casos": 115,
-          "tasa_100k": 62.6
-        },
-        {
-          "localidad": "Usaquén",
-          "casos": 71,
-          "tasa_100k": 60.6
+          "tasa_100k": 60.7
         },
         {
           "localidad": "Suba",
           "casos": 176,
-          "tasa_100k": 59.4
+          "tasa_100k": 60.3
+        },
+        {
+          "localidad": "Engativá",
+          "casos": 115,
+          "tasa_100k": 60.2
+        },
+        {
+          "localidad": "Usaquén",
+          "casos": 71,
+          "tasa_100k": 58.8
         }
       ]
     }
   ],
   "ultimo_anio": "2025p",
-  "corte": "11/06/2026",
-  "nota": "Defunciones de jóvenes 15-29 años residentes en Bogotá. Tasa por cada 100.000 jóvenes del rango 15-29. Causas agrupadas según lista 6/67. Fuente: DANE–RUAF–ND / Observatorio de Salud de Bogotá – SaludData. p: preliminar."
+  "corte": "30/06/2026",
+  "nota": "Defunciones de jóvenes 15-29 años residentes en Bogotá. Bogotá incluye las muertes sin localidad conocida. Tasa por cada 100.000 jóvenes del rango 15-29, con las proyecciones de población SDP-DANE de agosto de 2025. Causas agrupadas según lista 6/67. Fuente: DANE–RUAF–ND / Observatorio de Salud de Bogotá – SaluData. p: preliminar."
 }

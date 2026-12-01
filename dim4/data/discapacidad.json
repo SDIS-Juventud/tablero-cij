@@ -1,40 +1,126 @@
 {
-  "corte": "01/07/2020 – 31/05/2026",
-  "fecha_actualizacion": "11/06/2026",
-  "total_jovenes_discapacidad": 22598,
-  "total_bogota": 91455,
-  "nota": "Incluye grupos Adolescencia (5.876) y Juventud (16.722) según clasificación de SaludData. Una persona puede tener más de un tipo de discapacidad. Fuente: Secretaría Distrital de Salud – Observatorio de Salud de Bogotá, SaludData. Período de descarga: 01/07/2020 – 31/05/2026. Fecha de corte: 31/05/2026. Fecha de actualización de la fuente: 11/06/2026. Los datos son preliminares y la fuente realiza actualizaciones permanentes.",
+  "corte": "2020 – 2026",
+  "fecha_actualizacion": "25/11/2026",
+  "total_jovenes_discapacidad": 21668,
+  "total_bogota": 100317,
+  "nota": "Jóvenes de 14 a 28 años: personas que tenían esa edad cuando se certificaron, entre 2020 y 2026. Una persona puede tener más de un tipo de discapacidad. El total de jóvenes incluye 1.224 personas trasladadas o sin localidad conocida, que no aparecen en ninguna localidad. Fuente: Secretaría Distrital de Salud – Observatorio de Salud de Bogotá, SaluData. Fecha de actualización de la fuente: 25/11/2026. Los datos son preliminares y la fuente realiza actualizaciones permanentes.",
   "por_tipo": [
-    { "tipo": "multiple",    "nombre": "Discapacidad múltiple",    "cantidad": 11092 },
-    { "tipo": "intelectual", "nombre": "Discapacidad intelectual", "cantidad": 5212  },
-    { "tipo": "fisica",      "nombre": "Discapacidad física",      "cantidad": 2883  },
-    { "tipo": "psicosocial", "nombre": "Discapacidad psicosocial", "cantidad": 1504  },
-    { "tipo": "auditiva",    "nombre": "Discapacidad auditiva",    "cantidad": 1282  },
-    { "tipo": "visual",      "nombre": "Discapacidad visual",      "cantidad": 617   },
-    { "tipo": "sordoceguera","nombre": "Sordoceguera",             "cantidad": 1     }
+    {
+      "tipo": "intelectual",
+      "nombre": "Discapacidad intelectual",
+      "cantidad": 14358
+    },
+    {
+      "tipo": "multiple",
+      "nombre": "Discapacidad múltiple",
+      "cantidad": 10381
+    },
+    {
+      "tipo": "fisica",
+      "nombre": "Discapacidad física",
+      "cantidad": 8835
+    },
+    {
+      "tipo": "psicosocial",
+      "nombre": "Discapacidad psicosocial",
+      "cantidad": 7890
+    },
+    {
+      "tipo": "auditiva",
+      "nombre": "Discapacidad auditiva",
+      "cantidad": 2252
+    },
+    {
+      "tipo": "visual",
+      "nombre": "Discapacidad visual",
+      "cantidad": 1707
+    },
+    {
+      "tipo": "sordoceguera",
+      "nombre": "Sordoceguera",
+      "cantidad": 10
+    }
   ],
   "por_localidad": [
-    { "localidad": "Kennedy",               "cantidad": 1615 },
-    { "localidad": "Bosa",                  "cantidad": 1596 },
-    { "localidad": "Suba",                  "cantidad": 1347 },
-    { "localidad": "Ciudad Bolívar",        "cantidad": 1153 },
-    { "localidad": "Engativá",              "cantidad": 1016 },
-    { "localidad": "Usme",                  "cantidad": 760  },
-    { "localidad": "San Cristóbal",         "cantidad": 674  },
-    { "localidad": "Rafael Uribe Uribe",    "cantidad": 595  },
-    { "localidad": "Fontibón",              "cantidad": 517  },
-    { "localidad": "Traslados",             "cantidad": 512  },
-    { "localidad": "Usaquén",               "cantidad": 365  },
-    { "localidad": "Tunjuelito",            "cantidad": 298  },
-    { "localidad": "Puente Aranda",         "cantidad": 295  },
-    { "localidad": "Santa Fe",              "cantidad": 147  },
-    { "localidad": "Barrios Unidos",        "cantidad": 128  },
-    { "localidad": "Teusaquillo",           "cantidad": 124  },
-    { "localidad": "Antonio Nariño",        "cantidad": 114  },
-    { "localidad": "Los Mártires",          "cantidad": 89   },
-    { "localidad": "Chapinero",             "cantidad": 75   },
-    { "localidad": "Localidad Desconocida", "cantidad": 54   },
-    { "localidad": "La Candelaria",         "cantidad": 19   },
-    { "localidad": "Sumapaz",               "cantidad": 13   }
+    {
+      "localidad": "Suba",
+      "cantidad": 2828
+    },
+    {
+      "localidad": "Kennedy",
+      "cantidad": 2788
+    },
+    {
+      "localidad": "Bosa",
+      "cantidad": 2495
+    },
+    {
+      "localidad": "Ciudad Bolívar",
+      "cantidad": 2053
+    },
+    {
+      "localidad": "Engativá",
+      "cantidad": 1978
+    },
+    {
+      "localidad": "San Cristóbal",
+      "cantidad": 1471
+    },
+    {
+      "localidad": "Usme",
+      "cantidad": 1384
+    },
+    {
+      "localidad": "Rafael Uribe Uribe",
+      "cantidad": 1086
+    },
+    {
+      "localidad": "Fontibón",
+      "cantidad": 896
+    },
+    {
+      "localidad": "Usaquén",
+      "cantidad": 874
+    },
+    {
+      "localidad": "Puente Aranda",
+      "cantidad": 545
+    },
+    {
+      "localidad": "Tunjuelito",
+      "cantidad": 537
+    },
+    {
+      "localidad": "Barrios Unidos",
+      "cantidad": 297
+    },
+    {
+      "localidad": "Teusaquillo",
+      "cantidad": 278
+    },
+    {
+      "localidad": "Santa Fe",
+      "cantidad": 268
+    },
+    {
+      "localidad": "Antonio Nariño",
+      "cantidad": 217
+    },
+    {
+      "localidad": "Los Mártires",
+      "cantidad": 199
+    },
+    {
+      "localidad": "Chapinero",
+      "cantidad": 196
+    },
+    {
+      "localidad": "La Candelaria",
+      "cantidad": 36
+    },
+    {
+      "localidad": "Sumapaz",
+      "cantidad": 18
+    }
   ]
 }
